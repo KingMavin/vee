@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who goes there? 🚪</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚪</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="step-pill">proof required 🚪</div>
+
+  <main class="page">
+    <div class="card tilt-right" id="gate-card">
+      <span class="tape top-left"></span>
+      <span class="tape top-right"></span>
+      <span class="sticker" style="top: -24px; left: -14px;">🔐</span>
+
+      <h1>Halt! 🚪</h1>
+      <p>Only one person on this planet is allowed through this door.
+      Answer me this, intended bestie:</p>
+
+      <p class="poem" style="margin-bottom: 0.75rem;">I am the subject she fears and detests,
+the reason her calculator rests.
+Four letters of dread, of tears and of pain —
+what does Vanny never want to see again?</p>
+
+      <div class="gate-form">
+        <input type="text" id="gate-answer" placeholder="your answer..." autocomplete="off">
+        <button class="btn" id="gate-btn">Unlock 🔑</button>
+      </div>
+      <p class="gate-hint" id="gate-hint"></p>
+    </div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

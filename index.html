@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>For Vanny 💌</title>
+  <meta name="description" content="A little corner of the internet made just for Vanny.">
+  <meta property="og:title" content="Something for you, Vanny 💌">
+  <meta property="og:description" content="I made you a website. Open it.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="step-pill">step 1 of 4 🌱</div>
+  <div class="step-pill">step 1 of 5 🌱</div>
 
   <main class="page">
     <div class="card tilt-left">
@@ -25,15 +28,29 @@
       <p>This little corner of the internet is just for you. I made it because
       some things deserve more than a text message.</p>
 
-      <p class="poem">They say the best stories start with a fight —
+      <p class="poem" id="poem" data-text="They say the best stories start with a fight —
 ours started in SS1, all glare, no light.
 But SS2 came, and you let me back in,
-and six years on, you're still my favourite person.</p>
+and six years on, you're still my favourite person." style="min-height: 9em;"></p>
 
       <p>Keep going — <span class="highlight">there's more.</span></p>
 
       <a class="btn" href="essay.html">Next →</a>
     </div>
   </main>
+
+  <div class="envelope-overlay" id="envelope-overlay">
+    <div class="envelope" id="envelope" role="button" aria-label="Open the letter" tabindex="0">
+      <div class="back"></div>
+      <div class="letter">a letter for Vanny 💌</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <span class="wax">🌸</span>
+    </div>
+    <p class="envelope-hint">tap the envelope to open ✨</p>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

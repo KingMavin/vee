@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Big Question 🥺</title>
+  <meta name="description" content="Vanny, will you officially be my best friend?">
+  <meta property="og:title" content="A very important question 🥺">
+  <meta property="og:description" content="Vanny, open this. It's official business.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥺</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="step-pill">step 4 of 4 🥺</div>
+  <div class="step-pill">step 5 of 5 🥺</div>
   <canvas id="confetti-canvas"></canvas>
 
   <main class="page">
@@ -36,18 +39,27 @@
       <span class="seal">🏆</span>
       <h1>Certificate of Official Best Friendship</h1>
       <p>This certifies that</p>
-      <p class="bounce-in" style="font-family: 'Caveat', cursive; font-size: 2.4rem; color: var(--ink); margin: 0.5rem 0;">Vanessa "Vanny"</p>
+      <p class="name-reveal" style="font-family: 'Caveat', cursive; font-size: 2.4rem; color: var(--ink); margin: 0.5rem 0;">Vanessa "Vanny"</p>
       <p>is hereby declared, confessed, and celebrated as the official,
       eternal, non-transferable best friend of</p>
-      <p class="bounce-in" style="font-family: 'Caveat', cursive; font-size: 2.4rem; color: var(--ink); margin: 0.5rem 0;">Mavin</p>
+      <p class="name-reveal" style="font-family: 'Caveat', cursive; font-size: 2.4rem; color: var(--ink); margin: 0.5rem 0;">Mavin</p>
       <p style="margin: 1rem 0;">Effective from six years ago, renewable never — it's forever.</p>
       <p>
         <span class="signature-line">Mavin</span> &nbsp;&nbsp;
         <span class="signature-line">Vanny 💖</span>
       </p>
+
+      <div class="reply-section">
+        <h2>Your turn, poet 🖊️</h2>
+        <p>Leave a poem, a yes, or anything at all — it will be waiting for him.</p>
+        <textarea id="reply-box" placeholder="write here..."></textarea>
+        <button class="btn" id="reply-save">Seal it 💌</button>
+        <p id="reply-show"></p>
+      </div>
     </div>
   </main>
 
+  <script src="audio.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
