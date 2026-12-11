@@ -7,6 +7,33 @@ const PHOTOS = [
   { src: 'photos/photo-6.svg', caption: 'six years and counting ⏳' },
 ];
 
+const REASONS = [
+  'she turned an enemy into a home',
+  'her essays could make a stone cry',
+  'six years of putting up with me',
+  'she loves dogs AND cats — perfectly balanced',
+  'her brain? massive. her maths? cancelled',
+  'she quotes poems at exactly the right moment',
+  'she survived SS1 with me as her enemy',
+  'she never let the truce go cold',
+  'her laugh should be indexed and annotated',
+  'she reads long books and actually finishes them',
+  'she sends dog pics at 2am like a true scholar',
+  'she argues with logic AND feelings',
+  'cats trust her instantly',
+  'she makes peace look easy',
+  'she calls me out with footnotes',
+  'six years, zero boring days',
+  'her comebacks are peer-reviewed',
+  'she proofreads life itself',
+  'dogs choose her. every time.',
+  'she still uses full punctuation in texts (a legend)',
+  'her playlist goes poetry to chaos in one skip',
+  'she kept every promise since SS2',
+  'she made rivalry retroactive denial an art form',
+  'the maths thing. (it is endearing.)',
+];
+
 const FLOATY_EMOJI = ['💌', '🌸', '✨', '💫', '📖', '💖', '🕊️', '⭐', '🐶', '🐱'];
 const SPARKLE_EMOJI = ['✨', '💖', '⭐', '🌸', '💫', '🐾'];
 
@@ -14,6 +41,15 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 function randomFrom(list) {
   return list[Math.floor(Math.random() * list.length)];
+}
+
+let boingCooldown = 0;
+
+function playBoing() {
+  const now = performance.now();
+  if (now - boingCooldown < 350) return;
+  boingCooldown = now;
+  VibeAudio.boing();
 }
 
 function initFloaties() {
@@ -54,11 +90,27 @@ function initSparkleTrail() {
   });
 }
 
+function spawnEmojiBurst(x, y, text) {
+  const burst = document.createElement('span');
+  burst.className = 'sparkle';
+  burst.textContent = text;
+  burst.style.left = `${x}px`;
+  burst.style.top = `${y}px`;
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 850);
+}
+
+const BUDDY_SKINS = ['blob', 'dog', 'cat'];
+
 function initBuddy() {
   const buddy = document.createElement('div');
   buddy.className = 'buddy';
   buddy.setAttribute('aria-hidden', 'true');
   buddy.innerHTML = `
+    <span class="ear left"></span>
+    <span class="ear right"></span>
+    <span class="whisker left"></span>
+    <span class="whisker right"></span>
     <span class="eye left"><span class="pupil"></span></span>
     <span class="eye right"><span class="pupil"></span></span>
     <span class="mouth"></span>
@@ -84,15 +136,17 @@ function initBuddy() {
     setTimeout(() => buddy.classList.remove('blink'), 160);
   }, 3200 + Math.random() * 1800);
 
+  let skinIndex = 0;
+  setInterval(() => {
+    skinIndex = (skinIndex + 1) % BUDDY_SKINS.length;
+    buddy.classList.remove('blob', 'dog', 'cat');
+    buddy.classList.add(BUDDY_SKINS[skinIndex]);
+  }, 7000);
+
   buddy.addEventListener('click', () => {
-    const squeak = document.createElement('span');
-    squeak.className = 'sparkle';
-    squeak.textContent = '💕';
     const buddyRect = buddy.getBoundingClientRect();
-    squeak.style.left = `${buddyRect.left + buddyRect.width / 2}px`;
-    squeak.style.top = `${buddyRect.top}px`;
-    document.body.appendChild(squeak);
-    setTimeout(() => squeak.remove(), 850);
+    spawnEmojiBurst(buddyRect.left + buddyRect.width / 2, buddyRect.top, '💕');
+    VibeAudio.sparkle();
     buddy.animate(
       [
         { transform: 'scale(1) rotate(0deg)' },
@@ -105,16 +159,61 @@ function initBuddy() {
   });
 }
 
+function initMusicButton() {
+  const btn = document.createElement('button');
+  btn.className = 'music-btn';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Toggle music');
+  btn.textContent = '🎵';
+  btn.addEventListener('click', () => {
+    const playing = VibeAudio.toggleMusic();
+    btn.textContent = playing ? '🔊' : '🎵';
+    btn.classList.toggle('playing', playing);
+  });
+  document.body.appendChild(btn);
+}
+
+function initTypewriter() {
+  const poem = document.getElementById('poem');
+  if (!poem) return;
+  const text = poem.dataset.text || '';
+  const caret = document.createElement('span');
+  caret.className = 'caret';
+  caret.textContent = '|';
+  poem.textContent = '';
+  poem.appendChild(caret);
+
+  if (prefersReducedMotion) {
+    poem.textContent = text;
+    poem.appendChild(caret);
+    return;
+  }
+
+  let index = 0;
+  const typer = setInterval(() => {
+    if (index >= text.length) {
+      clearInterval(typer);
+      return;
+    }
+    caret.insertAdjacentText('beforebegin', text[index]);
+    index += 1;
+  }, 42);
+}
+
 function initEnvelope() {
   const overlay = document.getElementById('envelope-overlay');
   const envelope = document.getElementById('envelope');
   const page = document.querySelector('.page');
-  if (!overlay || !envelope || !page) return;
+  if (!overlay || !envelope || !page) {
+    initTypewriter();
+    return;
+  }
 
   page.classList.add('locked');
 
   envelope.addEventListener('click', () => {
     if (envelope.classList.contains('open')) return;
+    VibeAudio.boing();
     envelope.classList.add('open');
     setTimeout(() => {
       overlay.classList.add('open');
@@ -122,6 +221,7 @@ function initEnvelope() {
       page.style.animation = 'none';
       void page.offsetWidth;
       page.style.animation = '';
+      setTimeout(initTypewriter, 500);
     }, 1250);
   });
 }
@@ -164,10 +264,68 @@ function initSlideshow() {
     timer = setInterval(() => goTo(index + 1), 4000);
   }
 
-  document.getElementById('prev').addEventListener('click', () => { goTo(index - 1); restartAutoplay(); });
-  document.getElementById('next').addEventListener('click', () => { goTo(index + 1); restartAutoplay(); });
+  document.getElementById('prev').addEventListener('click', () => { playBoing(); goTo(index - 1); restartAutoplay(); });
+  document.getElementById('next').addEventListener('click', () => { playBoing(); goTo(index + 1); restartAutoplay(); });
 
   restartAutoplay();
+}
+
+function initReasonsWall() {
+  const trackA = document.getElementById('reasons-track-a');
+  const trackB = document.getElementById('reasons-track-b');
+  if (!trackA || !trackB) return;
+
+  const buildTrack = (track, offset) => {
+    const items = [...REASONS.slice(offset), ...REASONS.slice(0, offset)];
+    [...items, ...items].forEach((reason, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'reason-chip';
+      chip.textContent = `${i % items.length + 1}. ${reason}`;
+      track.appendChild(chip);
+    });
+  };
+
+  buildTrack(trackA, 0);
+  buildTrack(trackB, 12);
+}
+
+function initGate() {
+  const input = document.getElementById('gate-answer');
+  const button = document.getElementById('gate-btn');
+  const hint = document.getElementById('gate-hint');
+  const card = document.getElementById('gate-card');
+  if (!input || !button || !hint || !card) return;
+
+  const answers = ['maths', 'math', 'mathematics'];
+  const hints = [
+    'nope 😏 she would LOVE that one. think worse.',
+    'cold. it is the reason her calculator collects dust.',
+    'hint: m-a-t-h-s. yes, we speak its name only here.',
+  ];
+  let misses = 0;
+
+  function attempt() {
+    const value = input.value.trim().toLowerCase();
+    if (answers.includes(value)) {
+      VibeAudio.sparkle();
+      hint.textContent = 'correct. the door knows you now. ✨';
+      card.classList.add('door-open');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1100);
+      return;
+    }
+    VibeAudio.womp();
+    misses += 1;
+    hint.textContent = hints[Math.min(misses - 1, hints.length - 1)];
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    input.select();
+  }
+
+  button.addEventListener('click', attempt);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') attempt();
+  });
 }
 
 function initRunawayNo() {
@@ -180,18 +338,13 @@ function initRunawayNo() {
 
   function spawnPoof() {
     const rect = noBtn.getBoundingClientRect();
-    const poof = document.createElement('span');
-    poof.className = 'poof';
-    poof.textContent = randomFrom(['💨', '😵', '💤']);
-    poof.style.left = `${rect.left + rect.width / 2}px`;
-    poof.style.top = `${rect.top}px`;
-    document.body.appendChild(poof);
-    setTimeout(() => poof.remove(), 700);
+    spawnEmojiBurst(rect.left + rect.width / 2, rect.top, randomFrom(['💨', '😵', '💤']));
   }
 
   function runAway() {
     count += 1;
     spawnPoof();
+    VibeAudio.womp();
 
     const growFactor = Math.min(1 + count * 0.14, 1.9);
     yesBtn.style.transform = `scale(${growFactor})`;
@@ -221,7 +374,10 @@ function initRunawayNo() {
   noBtn.addEventListener('click', runAway);
   noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); runAway(); }, { passive: false });
 
-  yesBtn.addEventListener('click', celebrate);
+  yesBtn.addEventListener('click', () => {
+    VibeAudio.horn();
+    celebrate();
+  });
 }
 
 function celebrate() {
@@ -236,6 +392,31 @@ function celebrate() {
   setTimeout(launchConfetti, 1400);
 }
 
+function initReplyBox() {
+  const box = document.getElementById('reply-box');
+  const save = document.getElementById('reply-save');
+  const show = document.getElementById('reply-show');
+  if (!box || !save || !show) return;
+
+  const saved = localStorage.getItem('vanny-reply');
+  if (saved) {
+    show.textContent = `your message, sealed and kept: "${saved}" 💌`;
+    box.value = saved;
+  }
+
+  save.addEventListener('click', () => {
+    const value = box.value.trim();
+    if (!value) {
+      show.textContent = 'write something first, poet 🖊️';
+      return;
+    }
+    localStorage.setItem('vanny-reply', value);
+    VibeAudio.sparkle();
+    show.textContent = 'sealed and delivered. he will treasure it. 💌✨';
+    spawnEmojiBurst(window.innerWidth / 2, window.innerHeight / 2, '💌');
+  });
+}
+
 function launchConfetti() {
   const canvas = document.getElementById('confetti-canvas');
   if (!canvas) return;
@@ -244,7 +425,7 @@ function launchConfetti() {
   canvas.height = window.innerHeight;
 
   const colors = ['#ffb7c9', '#ffd6b0', '#d9ccff', '#c9ecd8', '#ff8fab', '#ffe9a8'];
-  const confettiEmoji = ['💖', '✨', '🎉', '💕', '🌸', '⭐'];
+  const confettiEmoji = ['💖', '✨', '🎉', '💕', '🌸', '⭐', '🐶', '🐱'];
   const pieces = Array.from({ length: 150 }, () => {
     const isEmoji = Math.random() < 0.3;
     return {
@@ -291,9 +472,40 @@ function launchConfetti() {
   requestAnimationFrame(frame);
 }
 
+function initPageFlips() {
+  document.querySelectorAll('a[href]').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (!href || !href.endsWith('.html')) return;
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      playBoing();
+      const page = document.querySelector('.page');
+      if (page && !prefersReducedMotion) {
+        page.classList.add('flip-out');
+        setTimeout(() => { window.location.href = href; }, 480);
+      } else {
+        window.location.href = href;
+      }
+    });
+  });
+}
+
+function initButtonSounds() {
+  document.addEventListener('pointerenter', (event) => {
+    if (event.target.closest && event.target.closest('.btn')) playBoing();
+  }, true);
+}
+
 initFloaties();
 initSparkleTrail();
 initBuddy();
+initMusicButton();
 initEnvelope();
 initSlideshow();
+initReasonsWall();
+initGate();
 initRunawayNo();
+initReplyBox();
+initPageFlips();
+initButtonSounds();
