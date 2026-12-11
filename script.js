@@ -3,12 +3,12 @@ const PHOTOS = [
   { src: 'photos/photo-2.svg', caption: 'the day we stopped being enemies 🕊️' },
   { src: 'photos/photo-3.svg', caption: 'you pretending to do maths 📐' },
   { src: 'photos/photo-4.svg', caption: 'poetry night 🖊️' },
-  { src: 'photos/photo-5.svg', caption: 'the selfie you send at 2am 🌙' },
+  { src: 'photos/photo-5.svg', caption: 'the dog & cat pics you send at 2am 🐶🐱' },
   { src: 'photos/photo-6.svg', caption: 'six years and counting ⏳' },
 ];
 
-const FLOATY_EMOJI = ['💌', '🌸', '✨', '💫', '📖', '💖', '🕊️', '⭐'];
-const SPARKLE_EMOJI = ['✨', '💖', '⭐', '🌸', '💫'];
+const FLOATY_EMOJI = ['💌', '🌸', '✨', '💫', '📖', '💖', '🕊️', '⭐', '🐶', '🐱'];
+const SPARKLE_EMOJI = ['✨', '💖', '⭐', '🌸', '💫', '🐾'];
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
