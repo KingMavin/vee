@@ -51,9 +51,13 @@
 
       <div class="reply-section">
         <h2>Your turn, poet 🖊️</h2>
-        <p>Leave a poem, a yes, or anything at all — it will be waiting for him.</p>
+        <p>Leave a poem, a yes, or anything at all — then send it straight to my WhatsApp.</p>
         <textarea id="reply-box" placeholder="write here..."></textarea>
         <button class="btn" id="reply-save">Seal it 💌</button>
+        <div class="reply-actions hidden" id="reply-actions">
+          <a class="btn whatsapp" id="reply-whatsapp" href="#" target="_blank" rel="noopener">Send via WhatsApp 💬</a>
+          <button class="btn ghost" id="reply-copy" type="button">Copy text 📋</button>
+        </div>
         <p id="reply-show"></p>
       </div>
     </div>

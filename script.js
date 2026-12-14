@@ -396,12 +396,23 @@ function initReplyBox() {
   const box = document.getElementById('reply-box');
   const save = document.getElementById('reply-save');
   const show = document.getElementById('reply-show');
-  if (!box || !save || !show) return;
+  const actions = document.getElementById('reply-actions');
+  const waLink = document.getElementById('reply-whatsapp');
+  const copyBtn = document.getElementById('reply-copy');
+  if (!box || !save || !show || !actions || !waLink || !copyBtn) return;
+
+  const shareText = (msg) => `💌 A message from the best-friend website:\n\n${msg}`;
+
+  function revealActions(msg) {
+    waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText(msg))}`;
+    actions.classList.remove('hidden');
+  }
 
   const saved = localStorage.getItem('vanny-reply');
   if (saved) {
-    show.textContent = `your message, sealed and kept: "${saved}" 💌`;
     box.value = saved;
+    revealActions(saved);
+    show.textContent = 'your message is sealed and kept — send it whenever you like. 💌';
   }
 
   save.addEventListener('click', () => {
@@ -412,8 +423,20 @@ function initReplyBox() {
     }
     localStorage.setItem('vanny-reply', value);
     VibeAudio.sparkle();
-    show.textContent = 'sealed and delivered. he will treasure it. 💌✨';
+    revealActions(value);
+    show.textContent = 'sealed! now send it to me on WhatsApp 👇';
     spawnEmojiBurst(window.innerWidth / 2, window.innerHeight / 2, '💌');
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const value = box.value.trim();
+    try {
+      await navigator.clipboard.writeText(shareText(value));
+      copyBtn.textContent = 'copied! ✅';
+    } catch {
+      copyBtn.textContent = 'copy failed 😅';
+    }
+    setTimeout(() => { copyBtn.textContent = 'Copy text 📋'; }, 2000);
   });
 }
 
