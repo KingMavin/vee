@@ -1162,13 +1162,3 @@ body::after {
   75% { transform: translate(3vw, 78vh) rotate(265deg); }
   100% { transform: translate(0, 110vh) rotate(360deg); }
 }
-
-.btn, .arrow, .music-btn, .dot, .gate-form input, .reply-section textarea {
-  touch-action: manipulation;
-}
-
-@media (max-width: 640px) {
-  .sticker { font-size: 1.5rem; }
-  .buddy .blush { top: 26px; }
-  .reasons-track { animation-duration: 26s; }
-}

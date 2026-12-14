@@ -50,11 +50,7 @@ function initAmbient() {
   container.className = 'ambient';
   document.body.appendChild(container);
 
-  const smallScreen = window.matchMedia('(max-width: 640px)').matches;
-  const butterflyCount = smallScreen ? 4 : 7;
-  const flowerCount = smallScreen ? 7 : 12;
-
-  for (let i = 0; i < butterflyCount; i += 1) {
+  for (let i = 0; i < 7; i += 1) {
     const butterfly = document.createElement('div');
     butterfly.className = 'butterfly' + (Math.random() < 0.5 ? ' reverse' : '');
     butterfly.innerHTML = `
@@ -73,7 +69,7 @@ function initAmbient() {
     container.appendChild(butterfly);
   }
 
-  for (let i = 0; i < flowerCount; i += 1) {
+  for (let i = 0; i < 12; i += 1) {
     const flower = document.createElement('span');
     flower.className = 'flower';
     flower.textContent = randomFrom(FLOWERS);
