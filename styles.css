@@ -666,7 +666,7 @@ p {
   background: #fff;
   border-radius: 50%;
   overflow: hidden;
-  transition: transform 0.12s ease;
+  transition: transform 0.09s ease;
 }
 
 .buddy .eye.left { left: 13px; }
@@ -680,10 +680,10 @@ p {
   height: 7px;
   background: var(--ink);
   border-radius: 50%;
-  transition: translate 0.08s linear;
+  will-change: transform;
 }
 
-.buddy.blink .eye { transform: scaleY(0.08); }
+.buddy.blink .eye { transform: scaleY(0.06); }
 
 .buddy .mouth {
   position: absolute;

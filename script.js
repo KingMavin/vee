@@ -144,21 +144,80 @@ function initBuddy() {
 
   const pupils = buddy.querySelectorAll('.pupil');
 
-  document.addEventListener('pointermove', (event) => {
-    const rect = buddy.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const angle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
-    const distance = Math.min(4, Math.hypot(event.clientX - centerX, event.clientY - centerY) / 60);
-    pupils.forEach((pupil) => {
-      pupil.style.translate = `${Math.cos(angle) * distance}px ${Math.sin(angle) * distance}px`;
-    });
-  });
-
-  setInterval(() => {
+  function blink() {
     buddy.classList.add('blink');
-    setTimeout(() => buddy.classList.remove('blink'), 160);
-  }, 3200 + Math.random() * 1800);
+    setTimeout(() => {
+      buddy.classList.remove('blink');
+      if (Math.random() < 0.25) {
+        setTimeout(() => {
+          buddy.classList.add('blink');
+          setTimeout(() => buddy.classList.remove('blink'), 100);
+        }, 170);
+      }
+    }, 110);
+  }
+
+  if (prefersReducedMotion) {
+    setInterval(blink, 4200);
+    return;
+  }
+
+  let pointerX = null;
+  let pointerY = null;
+  let lastPointerAt = 0;
+
+  document.addEventListener('pointermove', (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    lastPointerAt = performance.now();
+  }, { passive: true });
+
+  let buddyRect = buddy.getBoundingClientRect();
+  window.addEventListener('resize', () => {
+    buddyRect = buddy.getBoundingClientRect();
+  }, { passive: true });
+
+  const MAX_OFFSET = 3.4;
+  let pupilX = 0;
+  let pupilY = 0;
+
+  function frame(now) {
+    let targetX = 0;
+    let targetY = 0;
+
+    if (pointerX !== null && now - lastPointerAt < 2600) {
+      const centerX = buddyRect.left + buddyRect.width / 2;
+      const centerY = buddyRect.top + buddyRect.height / 2;
+      const dx = pointerX - centerX;
+      const dy = pointerY - centerY;
+      const distance = Math.hypot(dx, dy) || 1;
+      const reach = MAX_OFFSET * Math.min(1, distance / 70);
+      targetX = (dx / distance) * reach;
+      targetY = (dy / distance) * reach;
+    } else {
+      targetX = Math.sin(now * 0.0007) * 2.1;
+      targetY = Math.cos(now * 0.00053) * 1.6;
+    }
+
+    pupilX += (targetX - pupilX) * 0.13;
+    pupilY += (targetY - pupilY) * 0.13;
+
+    pupils.forEach((pupil) => {
+      pupil.style.transform = `translate3d(${pupilX.toFixed(2)}px, ${pupilY.toFixed(2)}px, 0)`;
+    });
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+
+  function scheduleBlink() {
+    setTimeout(() => {
+      blink();
+      scheduleBlink();
+    }, 2600 + Math.random() * 3000);
+  }
+  scheduleBlink();
 
   let skinIndex = 0;
   setInterval(() => {
@@ -168,9 +227,10 @@ function initBuddy() {
   }, 7000);
 
   buddy.addEventListener('click', () => {
-    const buddyRect = buddy.getBoundingClientRect();
-    spawnEmojiBurst(buddyRect.left + buddyRect.width / 2, buddyRect.top, '💕');
+    const buddyRectNow = buddy.getBoundingClientRect();
+    spawnEmojiBurst(buddyRectNow.left + buddyRectNow.width / 2, buddyRectNow.top, '💕');
     VibeAudio.sparkle();
+    blink();
     buddy.animate(
       [
         { transform: 'scale(1) rotate(0deg)' },
