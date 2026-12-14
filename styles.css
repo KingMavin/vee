@@ -47,28 +47,12 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.23 0 0 0 0 0.32 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.floaties {
+.ambient {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
-}
-
-.floaty {
-  position: absolute;
-  bottom: -60px;
-  animation: floatUp linear infinite;
-  opacity: 0.5;
-  filter: saturate(1.2);
-  user-select: none;
-}
-
-@keyframes floatUp {
-  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.55; }
-  90% { opacity: 0.4; }
-  100% { transform: translateY(-115vh) rotate(320deg); opacity: 0; }
 }
 
 .page {
@@ -1047,4 +1031,133 @@ h1 {
   .step-pill { font-size: 0.9rem; top: 0.6rem; right: 0.6rem; }
   .choices { gap: 0.9rem; }
   .reply-actions { flex-direction: column; align-items: stretch; }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(74, 59, 82, 0.07));
+}
+
+.butterfly {
+  position: absolute;
+  left: -8vw;
+  animation: flyAcross linear infinite;
+  will-change: transform;
+}
+
+@keyframes flyAcross {
+  from { transform: translateX(0); }
+  to { transform: translateX(118vw); }
+}
+
+.butterfly.reverse { left: auto; right: -8vw; animation-name: flyAcrossReverse; }
+
+@keyframes flyAcrossReverse {
+  from { transform: translateX(0); }
+  to { transform: translateX(-118vw); }
+}
+
+.bob {
+  animation: flutterBob 3.6s ease-in-out infinite;
+}
+
+@keyframes flutterBob {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-30px) rotate(7deg); }
+}
+
+.bfly {
+  position: relative;
+  width: 36px;
+  height: 28px;
+  perspective: 70px;
+  filter: drop-shadow(0 3px 4px rgba(74, 59, 82, 0.2));
+}
+
+.butterfly.reverse .bfly { transform: scaleX(-1); }
+
+.bfly .wing {
+  position: absolute;
+  top: 0;
+  width: 17px;
+  height: 25px;
+  opacity: 0.9;
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.bfly .wing.left {
+  left: 1px;
+  border-radius: 95% 60% 30% 70% / 75% 90% 45% 50%;
+  transform-origin: right center;
+  animation-name: flapLeft;
+}
+
+.bfly .wing.right {
+  right: 1px;
+  border-radius: 60% 95% 70% 30% / 90% 75% 50% 45%;
+  transform-origin: left center;
+  animation-name: flapRight;
+}
+
+@keyframes flapLeft {
+  from { transform: rotateY(20deg); }
+  to { transform: rotateY(68deg); }
+}
+
+@keyframes flapRight {
+  from { transform: rotateY(-20deg); }
+  to { transform: rotateY(-68deg); }
+}
+
+.bfly .body {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 4px;
+  height: 23px;
+  margin-left: -2px;
+  background: #5a4a63;
+  border-radius: 50%;
+}
+
+.bfly .antenna {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid #5a4a63;
+  border-radius: 50% 50% 0 0;
+}
+
+.bfly .antenna.left { transform: translateX(-6px) rotate(-16deg); }
+.bfly .antenna.right { transform: translateX(-2px) rotate(16deg); }
+
+.bfly.rosa .wing { background: linear-gradient(150deg, #ffd3de, #ff8fab 70%); }
+.bfly.lila .wing { background: linear-gradient(150deg, #e8ddff, #b9a5f5 70%); }
+.bfly.soleil .wing { background: linear-gradient(150deg, #ffedc7, #ffc97e 70%); }
+.bfly.menthe .wing { background: linear-gradient(150deg, #ddf6e7, #93d9b0 70%); }
+
+.flower {
+  position: absolute;
+  top: -6vh;
+  animation: fallSway linear infinite;
+  opacity: 0.7;
+  user-select: none;
+  will-change: transform;
+}
+
+@keyframes fallSway {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(3.5vw, 26vh) rotate(85deg); }
+  50% { transform: translate(-2.5vw, 52vh) rotate(175deg); }
+  75% { transform: translate(3vw, 78vh) rotate(265deg); }
+  100% { transform: translate(0, 110vh) rotate(360deg); }
 }

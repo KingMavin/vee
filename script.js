@@ -34,13 +34,51 @@ const REASONS = [
   'the maths thing. (it is endearing.)',
 ];
 
-const FLOATY_EMOJI = ['💌', '🌸', '✨', '💫', '📖', '💖', '🕊️', '⭐', '🐶', '🐱'];
+const FLOWERS = ['🌸', '🌷', '🌼', '🌺'];
+const BUTTERFLY_SKINS = ['rosa', 'lila', 'soleil', 'menthe'];
 const SPARKLE_EMOJI = ['✨', '💖', '⭐', '🌸', '💫', '🐾'];
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function randomFrom(list) {
   return list[Math.floor(Math.random() * list.length)];
+}
+
+function initAmbient() {
+  if (prefersReducedMotion) return;
+  const container = document.createElement('div');
+  container.className = 'ambient';
+  document.body.appendChild(container);
+
+  for (let i = 0; i < 7; i += 1) {
+    const butterfly = document.createElement('div');
+    butterfly.className = 'butterfly' + (Math.random() < 0.5 ? ' reverse' : '');
+    butterfly.innerHTML = `
+      <div class="bob" style="animation-delay: ${(-Math.random() * 3.6).toFixed(2)}s;">
+        <div class="bfly ${randomFrom(BUTTERFLY_SKINS)}" style="scale: ${(0.7 + Math.random() * 0.6).toFixed(2)};">
+          <span class="wing left"></span>
+          <span class="wing right"></span>
+          <span class="body"></span>
+          <span class="antenna left"></span>
+          <span class="antenna right"></span>
+        </div>
+      </div>`;
+    butterfly.style.top = `${8 + Math.random() * 68}vh`;
+    butterfly.style.animationDuration = `${17 + Math.random() * 14}s`;
+    butterfly.style.animationDelay = `${-Math.random() * 28}s`;
+    container.appendChild(butterfly);
+  }
+
+  for (let i = 0; i < 12; i += 1) {
+    const flower = document.createElement('span');
+    flower.className = 'flower';
+    flower.textContent = randomFrom(FLOWERS);
+    flower.style.left = `${Math.random() * 96}vw`;
+    flower.style.fontSize = `${13 + Math.random() * 12}px`;
+    flower.style.animationDuration = `${15 + Math.random() * 13}s`;
+    flower.style.animationDelay = `${-Math.random() * 24}s`;
+    container.appendChild(flower);
+  }
 }
 
 let boingCooldown = 0;
@@ -50,24 +88,6 @@ function playBoing() {
   if (now - boingCooldown < 350) return;
   boingCooldown = now;
   VibeAudio.boing();
-}
-
-function initFloaties() {
-  if (prefersReducedMotion) return;
-  const container = document.createElement('div');
-  container.className = 'floaties';
-  document.body.appendChild(container);
-
-  for (let i = 0; i < 14; i += 1) {
-    const floaty = document.createElement('span');
-    floaty.className = 'floaty';
-    floaty.textContent = randomFrom(FLOATY_EMOJI);
-    floaty.style.left = `${Math.random() * 96}vw`;
-    floaty.style.fontSize = `${14 + Math.random() * 22}px`;
-    floaty.style.animationDuration = `${11 + Math.random() * 14}s`;
-    floaty.style.animationDelay = `${-Math.random() * 20}s`;
-    container.appendChild(floaty);
-  }
 }
 
 let lastSparkle = 0;
@@ -520,7 +540,7 @@ function initButtonSounds() {
   }, true);
 }
 
-initFloaties();
+initAmbient();
 initSparkleTrail();
 initBuddy();
 initMusicButton();
