@@ -57,6 +57,7 @@ body::before {
 
 .page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1160,4 +1161,14 @@ body::after {
   50% { transform: translate(-2.5vw, 52vh) rotate(175deg); }
   75% { transform: translate(3vw, 78vh) rotate(265deg); }
   100% { transform: translate(0, 110vh) rotate(360deg); }
+}
+
+.btn, .arrow, .music-btn, .dot, .gate-form input, .reply-section textarea {
+  touch-action: manipulation;
+}
+
+@media (max-width: 640px) {
+  .sticker { font-size: 1.5rem; }
+  .buddy .blush { top: 26px; }
+  .reasons-track { animation-duration: 26s; }
 }
