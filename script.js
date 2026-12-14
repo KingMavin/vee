@@ -288,6 +288,11 @@ function initSlideshow() {
   document.getElementById('next').addEventListener('click', () => { playBoing(); goTo(index + 1); restartAutoplay(); });
 
   restartAutoplay();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInterval(timer);
+    else restartAutoplay();
+  });
 }
 
 function initReasonsWall() {
